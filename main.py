@@ -8,7 +8,7 @@ from colorama import Fore, Style, init
 init(autoreset=True)
 SERVER = "irc.libera.chat"
 PORT = 6667
-NICK = "Faded_LOQ"
+NICK = "Faded"
 INITIAL_CHANNEL = "#test"
 
 def get_timestamp():
