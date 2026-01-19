@@ -74,7 +74,7 @@ def main():
 
     #handshake
     irc.send(f"NICK {NICK}\r\n".encode())
-    irc.send(f"USER {NICK} 0 * :Python Learner\r\n".encode())
+    irc.send(f"USER {NICK} 0 * :Faded\r\n".encode())
 
     #reciever
     thread = threading.Thread(target=receive_thread, args=(irc,), daemon=True)
@@ -85,6 +85,7 @@ def main():
     current_channel = INITIAL_CHANNEL
     print(f"{Fore.CYAN}Handshake sent. Use /join #channel to move.{Style.RESET_ALL}")
 
+    #main loop
     while True:
         try:
             user_input = input("> ")
