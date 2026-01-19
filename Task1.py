@@ -63,7 +63,7 @@ def run_generation():
 
 # --- 3. GUI LAYOUT (TKINTER) ---
 root = tk.Tk()
-root.title("L-System Procedural Renderer")
+root.title("L-System Renderer")
 
 # Input Dashboard
 dash = tk.Frame(root, padx=10, pady=10)
