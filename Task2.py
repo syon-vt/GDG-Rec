@@ -8,7 +8,7 @@ from colorama import Fore, Style, init
 init(autoreset=True)
 SERVER = "irc.libera.chat"
 PORT = 6667
-NICK = "Faded"
+NICK = "Faded1"
 INITIAL_CHANNEL = "#test"
 
 def get_timestamp():
@@ -23,7 +23,8 @@ def parse_irc_line(line):
     if line.startswith(":"):
         parts = line.split(" ", 3)
         if len(parts) < 2: return line
-        
+
+    #:NICK!~user@127.0.0.1 PRIVMSG #test :MESSAGE
         prefix = parts[0][1:]
         command = parts[1]
         sender_nick = prefix.split("!")[0]
@@ -55,6 +56,7 @@ def receive_thread(s):
             for line in buffer.splitlines():
                 parsed = parse_irc_line(line)
                 if parsed == "PING":
+
                     #respond to ping
                     s.send(f"PONG {line.split()[1]}\r\n".encode())
                 else:
@@ -104,6 +106,7 @@ def main():
                 irc.send(f"PRIVMSG {current_channel} :{user_input}\r\n".encode())
                 #move cursor up a line and overwrite with formatted message
                 print(f"\033[A\r{get_timestamp()} {Fore.GREEN}{Style.BRIGHT}<{NICK}>{Style.RESET_ALL} {user_input}")
+
         except KeyboardInterrupt:
             break
 
